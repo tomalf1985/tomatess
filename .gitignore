@@ -1,0 +1,13 @@
+# build output (the Electron setup is ~116 MB, too big for GitHub)
+dist/
+*.exe
+*.blockmap
+
+# dependencies and the copied game inside the Electron app
+node_modules/
+blockbeben/electron/app/
+
+# Windows / editor
+Thumbs.db
+desktop.ini
+.vscode/
