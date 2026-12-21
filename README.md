@@ -28,4 +28,6 @@ Ein Fallende-Blöcke-Puzzlespiel mit Kirschblüten-Explosionen.
 | `blockbeben/logo/` | Kirschblüten-Logo und Icon |
 | `blockbeben/set-version.ps1` | erhöht die Versionsnummer überall (`-Part patch/minor/major`) |
 
-Die fertigen Installer liegen nicht im Repository (zu groß), sie werden mit den Skripten oben gebaut.
+## Download
+
+Die fertigen Installer gibt es unter **[Releases](https://github.com/tomalf1985/tomatess/releases/latest)**. Sie liegen nicht im Repository (zu groß), sondern werden von der GitHub Action `.github/workflows/release.yml` gebaut: Sobald ein Versions-Tag wie `v1.2.0` gepusht wird, baut sie beide Installer auf Windows und hängt sie an ein neues Release.

@@ -1,0 +1,72 @@
+# Builds both Tomatess installers on Windows and publishes them as a GitHub Release.
+# Runs when a version tag like v1.2.0 is pushed (set-version.ps1 sets the version, the tag must match it),
+# or by hand from the Actions tab ("Run workflow") for the version currently in package.json.
+name: Release
+
+on:
+  push:
+    tags: ['v*.*.*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Version lesen
+        id: ver
+        run: |
+          $v = (Get-Content blockbeben/electron/package.json -Raw | ConvertFrom-Json).version
+          if ($env:GITHUB_REF_TYPE -eq 'tag' -and $env:GITHUB_REF_NAME -ne "v$v") {
+            throw "Tag $env:GITHUB_REF_NAME passt nicht zur Version $v in package.json"
+          }
+          "version=$v" >> $env:GITHUB_OUTPUT
+          "Version $v"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: blockbeben/electron/package-lock.json
+
+      - name: Electron-Installer bauen
+        working-directory: blockbeben/electron
+        run: |
+          npm ci
+          npm run copy-game
+          npx electron-builder --win nsis --x64 --publish never
+
+      - name: Kleinen Installer bauen
+        run: |
+          ./blockbeben/desktop/build.ps1
+          Copy-Item blockbeben/desktop/dist/Tomatess-Setup.exe "blockbeben/desktop/dist/Tomatess-Setup-Klein-${{ steps.ver.outputs.version }}.exe"
+
+      - name: Release veröffentlichen
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ steps.ver.outputs.version }}
+          name: Tomatess ${{ steps.ver.outputs.version }}
+          generate_release_notes: true
+          body: |
+            ## 🌸 Tomatess ${{ steps.ver.outputs.version }}
+
+            **Download für Windows**
+            - **Tomatess-Setup-${{ steps.ver.outputs.version }}.exe** (~116 MB): die komplette App, läuft ohne Internet. Empfohlen.
+            - **Tomatess-Setup-Klein-${{ steps.ver.outputs.version }}.exe** (~70 KB): öffnet das Spiel als Edge-App, braucht Microsoft Edge.
+
+            Windows zeigt beim ersten Start evtl. „Der Computer wurde durch Windows geschützt“ an, weil die Datei nicht signiert ist: **Weitere Informationen → Trotzdem ausführen**.
+          files: |
+            blockbeben/electron/dist/Tomatess-Setup-${{ steps.ver.outputs.version }}.exe
+            blockbeben/desktop/dist/Tomatess-Setup-Klein-${{ steps.ver.outputs.version }}.exe
+          fail_on_unmatched_files: true
