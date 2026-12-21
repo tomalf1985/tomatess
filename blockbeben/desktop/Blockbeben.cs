@@ -13,8 +13,8 @@ using Microsoft.Win32;
 [assembly: AssemblyTitle("Tomatess")]
 [assembly: AssemblyProduct("Tomatess")]
 [assembly: AssemblyDescription("Tomatess – Fallende-Blöcke-Spiel mit Explosionen")]
-[assembly: AssemblyVersion("1.1.0.0")]
-[assembly: AssemblyFileVersion("1.1.0.0")]
+[assembly: AssemblyVersion("1.2.0.0")]
+[assembly: AssemblyFileVersion("1.2.0.0")]
 
 static class App
 {
@@ -63,7 +63,7 @@ static class App
         {
             k.SetValue("DisplayName", Name);
             k.SetValue("DisplayIcon", InstalledExe);
-            k.SetValue("DisplayVersion", "1.1.0");
+            k.SetValue("DisplayVersion", "1.2.0");
             k.SetValue("Publisher", Name);
             k.SetValue("InstallLocation", InstallDir);
             k.SetValue("UninstallString", "\"" + InstalledExe + "\" /uninstall");

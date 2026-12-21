@@ -1,7 +1,7 @@
 {
   "name": "tomatess",
   "productName": "Tomatess",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Tomatess – Fallende-Blöcke-Spiel mit Explosionen",
   "author": "Tomatess",
   "main": "main.js",
@@ -9,7 +9,7 @@
   "scripts": {
     "copy-game": "node -e \"const fs=require('fs');fs.mkdirSync('app',{recursive:true});fs.copyFileSync('../index.html','app/index.html')\"",
     "start": "npm run copy-game && electron .",
-    "dist": "npm run copy-game && electron-builder --win nsis --x64"
+    "dist": "powershell -NoProfile -ExecutionPolicy Bypass -File pack.ps1"
   },
   "build": {
     "appId": "de.tomatess.game",
@@ -17,29 +17,20 @@
     "files": [
       "main.js",
       "app/**",
-      "build/icon.ico"
+      "build/icon.ico",
+      "!node_modules/velopack/lib/native/*{linux,osx,arm64,x86}*"
     ],
     "directories": {
       "output": "dist",
       "buildResources": "build"
     },
     "win": {
-      "target": "nsis",
+      "target": "dir",
       "icon": "build/icon.ico"
-    },
-    "nsis": {
-      "oneClick": false,
-      "perMachine": false,
-      "allowToChangeInstallationDirectory": true,
-      "createDesktopShortcut": true,
-      "createStartMenuShortcut": true,
-      "shortcutName": "Tomatess",
-      "installerLanguages": [
-        "de_DE"
-      ],
-      "language": "1031",
-      "artifactName": "Tomatess-Setup-${version}.exe"
     }
+  },
+  "dependencies": {
+    "velopack": "1.3.39-g8d2844f"
   },
   "devDependencies": {
     "electron": "^45.8.2",

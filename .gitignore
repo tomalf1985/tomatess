@@ -11,3 +11,6 @@ blockbeben/electron/app/
 Thumbs.db
 desktop.ini
 .vscode/
+
+# Velopack output
+blockbeben/electron/Releases/

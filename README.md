@@ -23,11 +23,13 @@ Ein Fallende-Blöcke-Puzzlespiel mit Kirschblüten-Explosionen.
 | Pfad | Inhalt |
 |---|---|
 | `blockbeben/index.html` | das komplette Spiel (eine Datei, im Browser spielbar) |
-| `blockbeben/electron/` | Windows-App mit Electron → `npm install`, dann `npm run dist` baut `dist/Tomatess-Setup-<version>.exe` |
+| `blockbeben/electron/` | Windows-App mit Electron und automatischen Updates über [Velopack](https://velopack.io) → `npm install`, dann `npm run dist` (braucht das .NET-Tool `vpk`) baut `Releases/Tomatess-win-Setup.exe` |
 | `blockbeben/desktop/` | kleiner Installer (~70 KB), öffnet das Spiel als Edge-App → `build.ps1` |
 | `blockbeben/logo/` | Kirschblüten-Logo und Icon |
 | `blockbeben/set-version.ps1` | erhöht die Versionsnummer überall (`-Part patch/minor/major`) |
 
 ## Download
 
-Die fertigen Installer gibt es unter **[Releases](https://github.com/tomalf1985/tomatess/releases/latest)**. Sie liegen nicht im Repository (zu groß), sondern werden von der GitHub Action `.github/workflows/release.yml` gebaut: Sobald ein Versions-Tag wie `v1.2.0` gepusht wird, baut sie beide Installer auf Windows und hängt sie an ein neues Release.
+**[Tomatess-win-Setup.exe herunterladen](https://github.com/tomalf1985/tomatess/releases/latest/download/Tomatess-win-Setup.exe)**: einmal installieren, danach aktualisiert sich Tomatess von selbst. Alle Versionen gibt es unter **[Releases](https://github.com/tomalf1985/tomatess/releases)**.
+
+Die Installer liegen nicht im Repository (zu groß), sondern werden von der GitHub Action `.github/workflows/release.yml` gebaut: Sobald ein Versions-Tag wie `v1.2.0` gepusht wird, baut sie die App auf Windows, packt sie mit Velopack (inklusive kleinem Delta-Update zur Vorversion) und veröffentlicht alles als neues Release. Installierte Apps finden das Update beim nächsten Start.
