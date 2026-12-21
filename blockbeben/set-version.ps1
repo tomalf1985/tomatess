@@ -3,8 +3,7 @@
 #   .\set-version.ps1 -Part minor -> 1.2.3 becomes 1.3.0 (new feature)
 #   .\set-version.ps1 -Part major -> 1.2.3 becomes 2.0.0 (big rework)
 #   .\set-version.ps1 -Version 1.5.0  -> sets an exact version
-# Places: electron/package.json (installer name + app version), index.html (shown in the game),
-# desktop/Blockbeben.cs (small installer: file version + version in "Apps & Features").
+# Places: electron/package.json (app + installer version), index.html (shown in the game).
 param([ValidateSet('patch','minor','major')][string]$Part='patch',[string]$Version)
 $ErrorActionPreference='Stop'
 $root=$PSScriptRoot
@@ -31,12 +30,5 @@ function Update-File($path,$pattern,$replacement){
 }
 Update-File $pkgPath '("version":\s*")\d+\.\d+\.\d+(")' "`${1}$new`${2}"
 Update-File (Join-Path $root 'index.html') '(<b id="ver">)[^<]*(</b>)' "`${1}$new`${2}"
-$cs=Join-Path $root 'desktop\Blockbeben.cs'
-Update-File $cs '(Assembly(File)?Version\(")[\d.]+("\))' "`${1}$new.0`${3}"
-Update-File $cs '("DisplayVersion",\s*")[^"]*(")' "`${1}$new`${2}"
-
-# old Electron installers would be easy to send by mistake: keep only the new one
-Get-ChildItem (Join-Path $root 'electron\dist') -Filter 'Tomatess-Setup-*.exe*' -ErrorAction SilentlyContinue |
-  Where-Object { $_.Name -notlike "Tomatess-Setup-$new.exe*" } | Remove-Item -Force
 
 "$old -> $new"

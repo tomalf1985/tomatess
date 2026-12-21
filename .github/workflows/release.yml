@@ -60,10 +60,6 @@ jobs:
           npm ci
           ./pack.ps1
 
-      - name: Kleinen Installer bauen
-        run: |
-          ./blockbeben/desktop/build.ps1
-          Copy-Item blockbeben/desktop/dist/Tomatess-Setup.exe "blockbeben/desktop/dist/Tomatess-Setup-Klein-${{ steps.ver.outputs.version }}.exe"
 
       - name: Release mit Velopack-Dateien veröffentlichen
         working-directory: blockbeben/electron
@@ -71,7 +67,7 @@ jobs:
           vpk upload github --repoUrl https://github.com/${{ github.repository }} --token ${{ secrets.GITHUB_TOKEN }} `
             --outputDir Releases --publish --releaseName "Tomatess ${{ steps.ver.outputs.version }}" --tag v${{ steps.ver.outputs.version }}
 
-      - name: Kleinen Installer und Beschreibung anhängen
+      - name: Beschreibung setzen
         uses: softprops/action-gh-release@v2
         with:
           tag_name: v${{ steps.ver.outputs.version }}
@@ -80,11 +76,9 @@ jobs:
             ## 🌸 Tomatess ${{ steps.ver.outputs.version }}
 
             **Download für Windows**
-            - **Tomatess-win-Setup.exe**: die komplette App. Ein Klick, und das Spiel startet. **Aktualisiert sich danach von selbst**, sobald es eine neue Version gibt. Empfohlen.
-            - **Tomatess-Setup-Klein-${{ steps.ver.outputs.version }}.exe** (~70 KB): öffnet das Spiel als Edge-App, braucht Microsoft Edge, ohne automatische Updates.
+            - **Tomatess-win-Setup.exe**: die komplette App. Ein Klick, und das Spiel startet. **Aktualisiert sich danach von selbst**, sobald es eine neue Version gibt.
 
             Die `.nupkg`-, `.json`- und `RELEASES`-Dateien sind für die automatischen Updates da und müssen nicht heruntergeladen werden.
 
             Windows zeigt beim ersten Start evtl. „Der Computer wurde durch Windows geschützt“ an, weil die Datei nicht signiert ist: **Weitere Informationen → Trotzdem ausführen**.
-          files: blockbeben/desktop/dist/Tomatess-Setup-Klein-${{ steps.ver.outputs.version }}.exe
-          fail_on_unmatched_files: true
+

@@ -24,7 +24,6 @@ Ein Fallende-Blöcke-Puzzlespiel mit Kirschblüten-Explosionen.
 |---|---|
 | `blockbeben/index.html` | das komplette Spiel (eine Datei, im Browser spielbar) |
 | `blockbeben/electron/` | Windows-App mit Electron und automatischen Updates über [Velopack](https://velopack.io) → `npm install`, dann `npm run dist` (braucht das .NET-Tool `vpk`) baut `Releases/Tomatess-win-Setup.exe` |
-| `blockbeben/desktop/` | kleiner Installer (~70 KB), öffnet das Spiel als Edge-App → `build.ps1` |
 | `blockbeben/logo/` | Kirschblüten-Logo und Icon |
 | `blockbeben/set-version.ps1` | erhöht die Versionsnummer überall (`-Part patch/minor/major`) |
 

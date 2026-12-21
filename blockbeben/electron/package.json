@@ -1,7 +1,7 @@
 {
   "name": "tomatess",
   "productName": "Tomatess",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "Tomatess – Fallende-Blöcke-Spiel mit Explosionen",
   "author": "Tomatess",
   "main": "main.js",
